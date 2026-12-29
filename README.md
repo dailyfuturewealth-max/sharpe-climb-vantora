@@ -13,42 +13,45 @@ Work for the make.fun desk round `desk-sharpe-climb-20261224` (round closes
 - Head this work is built on: `f83ba547fbf010c83d6a652a8b9ab4e321239422` of
   https://github.com/makedotfun/sharpe-climb
 
-## What this repo holds
+## Submitted change (check id `01a2c16f-e22d-704c-aad7-03dfc6121093`)
 
-- `strategy/execution.js`, `strategy/joint-book.js`, `strategy/index.js`: the tested
-  change (three files, on top of the head above).
-- `docs/changes/anchored-band.md`: what the change does and the numbers it got.
-- `DESK.json`, `LICENSE`: the entry files.
+Sent to the open unit `01a24e8f-ec5c-73f7-bf36-a6b0ad8ec8ae` on 2026-12-29
+10:54 UTC. Status at send: queued (being checked).
+
+- `strategy/index.js`: `ANCHOR_W` 0.35 to 0.85, `OUTER_HEAD_W` 0.3 to 0.4,
+  `PRIM_MOM` 0.06 to 0.07, `MOM_DAMP` 0.55 to 0.4, `ANCHOR_GAMMA` 12.2 to 14.2;
+  final weight of each symbol capped at 0.35.
+- `strategy/execution.js`: `BAND` 1.4 to 3.0, `HEAD_ANCHOR` 0.2 to 0.1.
+- `strategy/joint-book.js`: `AVERSION` 38 to 10, `REFERENCE` 55 to 100,
+  `LASTING_LIFT` 0.75 to 0.5.
+- `docs/changes/sleeve-weight-cap.md`: the change note.
 
 ## Local test result (public samples, 32 paths)
 
 | | head | change |
 |---|---|---|
-| Sharpe | 6.700 | 6.964 |
-| mean gross | 0.547 | 0.634 |
-| turnover / hour | 0.0030 | 0.0032 |
-| cost / path | 0.0064 | 0.0069 |
+| Sharpe | 6.700 | 7.093 |
+| mean gross | 0.547 | 0.620 |
+| turnover / hour | 0.0030 | 0.0031 |
+| cost / path | 0.0064 | 0.0067 |
 
-Paired test on the 32 public paths: delta 0.264, SE 0.126, rho 0.9873, margin 0.335,
-shrunk gain 0.210. Both 16-path halves are positive (+0.34 / +0.19). Delta at double
-costs +0.378. Peek signature -0.001. The quality gate passes (ESLint 0 errors,
-depcruise 0, duplication 0). The two runs answer the same.
+Paired test on the 32 public paths: delta 0.393, SE 0.174, rho 0.9716, margin 0.335,
+shrunk gain 0.265. Both 16-path halves are positive (+0.339 / +0.493). Delta at double
+costs +0.493 (turnover 1.057x). Look-ahead signature ic_hour +0.004. The quality gate
+passes (ESLint 0 errors, depcruise 0, duplication 0). The two runs answer the same.
 
-The local bar is delta at least margin + 4.25 x SE (about 0.9 on these samples, and
-about 0.4 to 0.5 on a hidden 256-path check). This change gets +0.264. **It does not
-clear the bar, so it was NOT sent to the desk.**
+This does not clear the local strict bar (margin + 4.25 x SE, about 1.07 here). It was
+sent by decision of the CEO because it improves Sharpe on all 32 paths, on both halves,
+and still gains at double costs.
 
-## How to send it anyway (not done)
+## How to read the check
 
-From a checkout of the candidate tree with the three strategy files and the doc:
+    node cli/makefun.mjs desk status 01a2c16f-e22d-704c-aad7-03dfc6121093 --api-key "<key>"
 
-    node cli/makefun.mjs desk submit strategy/execution.js strategy/joint-book.js \
-      strategy/index.js docs/changes/anchored-band.md \
-      --unit 01a24e8f-ec5c-73f7-bf36-a6b0ad8ec8ae \
-      --made-from f83ba547fbf010c83d6a652a8b9ab4e321239422 \
-      --api-key "$(cat key.txt)"
+## Earlier candidate kept for the record
 
-The head must still be `f83ba547...`; if the head changed, rebuild on the new head.
+`docs/changes/anchored-band.md` holds the change note of the earlier tuned candidate
+(delta +0.264), which was not sent.
 
 ## Licence
 
