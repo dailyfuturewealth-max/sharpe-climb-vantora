@@ -15,12 +15,12 @@ const GRID = 1000000;
 const HOUR_MS = 3600000;
 const MOM_REB_MS = 168 * HOUR_MS;
 const QP_MS = 24 * HOUR_MS;
-const ANCHOR_W = 0.85;
+const ANCHOR_W = 0.35;
 const ANCHOR_MOM = 0.2;
-const PRIM_MOM = 0.07;
-const MOM_DAMP = 0.4;
+const PRIM_MOM = 0.06;
+const MOM_DAMP = 0.55;
 const QP_CAP = 1.0;
-const ANCHOR_GAMMA = 14.2;
+const ANCHOR_GAMMA = 12.2;
 const PRIM_GAMMA = 11.6;
 const COST_MULT = 0.11;
 const INIT_COST_MULT = 0.018;
@@ -28,7 +28,7 @@ const INIT_L2 = 2.4;
 const DAILY_L2 = 1.8;
 const L2_EXIT_MULT = 0.35;
 const MIN_WARMUP = 168;
-const OUTER_HEAD_W = 0.4;
+const OUTER_HEAD_W = 0.3;
 const RAW_HEAD_W = 0.5;
 
 function estimateCost(symbol, bar) {
@@ -265,10 +265,7 @@ export function createStrategy() {
         book = quantiseWeights(execute(forecast, reference, rawHead, costs, hour.t));
       }
       const final = joint.decide((hour.t / HOUR_MS) % 24, costs, book);
-      if (!final) return { ...book };
-      const w = Array.from(final);
-      for (let i = 0; i < M; i++) w[i] = Math.max(-0.35, Math.min(0.35, w[i]));
-      return quantiseWeights(w);
+      return final ? quantiseWeights(final) : { ...book };
     },
   };
 }
