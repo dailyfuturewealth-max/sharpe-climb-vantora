@@ -1,6 +1,6 @@
 # VANTORA GROUP: sharpe-climb desk round, December 2026
 
-Work for the make.fun desk round `desk-sharpe-climb-20261224` (round closes
+Work for the make.fun desk round `desk-sharpe-climb-20261224` (round closed
 2026-12-31 12:00 UTC, prize $250, free entry).
 
 ## Entry
@@ -12,46 +12,46 @@ Work for the make.fun desk round `desk-sharpe-climb-20261224` (round closes
 - Entry: `DESK.json` = {"schema": "makefun/desk-entry/v1", "campaign": "sharpe-climb"} plus MIT licence.
 - Head this work is built on: `f83ba547fbf010c83d6a652a8b9ab4e321239422` of
   https://github.com/makedotfun/sharpe-climb
+- Final entry state: points 0, units 0, refused checks 3, stage finished.
 
-## Submitted change (check id `01a2c16f-e22d-704c-aad7-03dfc6121093`)
+## Submissions on 2026-12-31 (round close day)
 
-Sent to the open unit `01a24e8f-ec5c-73f7-bf36-a6b0ad8ec8ae` on 2026-12-29
-10:54 UTC. Status at send: queued (being checked).
+Both were built on head `f83ba547` and sent through the open unit
+`01a24e8f-ec5c-73f7-bf36-a6b0ad8ec8ae`. Both were refused.
 
-- `strategy/index.js`: `ANCHOR_W` 0.35 to 0.85, `OUTER_HEAD_W` 0.3 to 0.4,
-  `PRIM_MOM` 0.06 to 0.07, `MOM_DAMP` 0.55 to 0.4, `ANCHOR_GAMMA` 12.2 to 14.2;
-  final weight of each symbol capped at 0.35.
-- `strategy/execution.js`: `BAND` 1.4 to 3.0, `HEAD_ANCHOR` 0.2 to 0.1.
-- `strategy/joint-book.js`: `AVERSION` 38 to 10, `REFERENCE` 55 to 100,
-  `LASTING_LIFT` 0.75 to 0.5.
-- `docs/changes/sleeve-weight-cap.md`: the change note.
+### Check `01a2cbc2-2b61-7571-9bf0-778171bb4cab` (received 11:00:29 UTC)
 
-## Local test result (public samples, 32 paths)
+- `strategy/execution.js`: `BAND` 1.4 to 3.0 (wider trade band, less trading).
+- `strategy/joint-book.js`: `WIND_DOWN` 100 to 200.
+- `docs/changes/band-and-winddown.md`: the change note.
+- Local (32 public paths): Sharpe 6.700 to 6.823, delta +0.123, SE 0.038, rho 0.9989,
+  halves +0.099 / +0.153, double-cost delta +0.145, lower turnover and cost.
+- Verdict 11:17:37 UTC: REJECTED, `not_reproduced`. Hidden 256 paths: candidate
+  Sharpe 4.6661, head 4.6865, delta -0.0204, SE 0.021, margin 0.2343, t -12.14, rho 0.9967.
 
-| | head | change |
-|---|---|---|
-| Sharpe | 6.700 | 7.093 |
-| mean gross | 0.547 | 0.620 |
-| turnover / hour | 0.0030 | 0.0031 |
-| cost / path | 0.0064 | 0.0067 |
+### Check `01a2cbd5-139b-7215-a13a-9e8bf91b5ffb` (received 11:21:08 UTC)
 
-Paired test on the 32 public paths: delta 0.393, SE 0.174, rho 0.9716, margin 0.335,
-shrunk gain 0.265. Both 16-path halves are positive (+0.339 / +0.493). Delta at double
-costs +0.493 (turnover 1.057x). Look-ahead signature ic_hour +0.004. The quality gate
-passes (ESLint 0 errors, depcruise 0, duplication 0). The two runs answer the same.
+- `strategy/execution.js`: `BAND` 1.4 to 3.0 only (same file as above).
+- `docs/changes/turnover-band.md`: the change note.
+- Local: delta +0.115, SE 0.039, rho 0.9989, halves +0.088 / +0.148.
+- Verdict 11:38:31 UTC: REJECTED, `test_failed`. The wider band cut the hidden mean
+  gross exposure to 0.4885 (floor 0.5); invested 98.8% of scored hours.
 
-This does not clear the local strict bar (margin + 4.25 x SE, about 1.07 here). It was
-sent by decision of the CEO because it improves Sharpe on all 32 paths, on both halves,
-and still gains at double costs.
+## Earlier submission (29 December)
 
-## How to read the check
+Check `01a2c16f-e22d-704c-aad7-03dfc6121093` (`docs/changes/sleeve-weight-cap.md`):
+local delta +0.393, but REFUSED `not_reproduced` on the hidden 256 paths (candidate
+Sharpe 3.0504 vs head 3.4012, delta -0.3508, SE 0.0843, t -6.177, rho 0.9691).
+Local tuning of the 32 public paths did not hold on unseen paths.
 
-    node cli/makefun.mjs desk status 01a2c16f-e22d-704c-aad7-03dfc6121093 --api-key "<key>"
+## Files
 
-## Earlier candidate kept for the record
-
-`docs/changes/anchored-band.md` holds the change note of the earlier tuned candidate
-(delta +0.264), which was not sent.
+- `strategy/execution.js`: head plus `BAND` 3.0.
+- `strategy/joint-book.js`: head plus `WIND_DOWN` 200.
+- `strategy/index.js`: head version (the 29 Dec tuning was reverted).
+- `docs/changes/band-and-winddown.md`, `docs/changes/turnover-band.md`: notes of the
+  31 Dec changes. `docs/changes/sleeve-weight-cap.md`, `docs/changes/anchored-band.md`:
+  notes of the 29 Dec candidate and an earlier unsent candidate, kept for the record.
 
 ## Licence
 
